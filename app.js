@@ -1,111 +1,30 @@
 /**
  * Vectus.si — Ultra-lightweight client controller
- * 1. Protected/masked email assembly (never exposed in raw HTML)
- * 2. Native <dialog> + Safari closedby="any" light-dismiss fallback (MWG)
- * 3. Compositor-friendly vector-field canvas with WCAG 2.2.2 Pause/Play control
- * 4. Instant EN / FR bilingual switch
+ * 1. Bot-masked direct mailto launcher (address never present in raw HTML)
+ * 2. Automatic frontier vector-field canvas animation (respects prefers-reduced-motion)
+ * 3. Instant EN / FR bilingual switch (zero em-dashes)
  */
 
-// --- 1. Protected Email Vault (assembled only on explicit user click) ---
+// --- 1. Bot-Masked Direct Mailto Launcher ---
 const _u = [116, 111, 117, 97, 116, 105, 46, 102, 97, 116, 101, 104, 50, 49];
 const _d = [103, 109, 97, 105, 108, 46, 99, 111, 109];
-const getOwnerEmail = () =>
-  String.fromCharCode(..._u) + String.fromCharCode(64) + String.fromCharCode(..._d);
+const buildMailtoUrl = () => {
+  const email = String.fromCharCode(..._u) + String.fromCharCode(64) + String.fromCharCode(..._d);
+  const subject = currentLang === 'fr'
+    ? 'Demande d’information : Vectus.si ($48,800)'
+    : 'Inquiry: Vectus.si ($48,800)';
+  return `mailto:${email}?subject=${encodeURIComponent(subject)}`;
+};
 
-const contactDialog = document.getElementById('contact-dialog');
-const revealBtn = document.getElementById('btn-reveal-email');
-const copyBtn = document.getElementById('btn-copy-email');
-const copyLabel = document.getElementById('copy-label');
-const mailtoLink = document.getElementById('btn-mailto-email');
-const emailOutput = document.getElementById('masked-email-output');
-
-let emailRevealed = false;
-
-document.querySelectorAll('[data-open-contact]').forEach((trigger) => {
-  trigger.addEventListener('click', () => {
-    if (contactDialog && typeof contactDialog.showModal === 'function') {
-      contactDialog.showModal();
-    }
+document.querySelectorAll('[data-direct-mail]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    window.location.href = buildMailtoUrl();
   });
 });
 
-if (revealBtn) {
-  revealBtn.addEventListener('click', () => {
-    const addr = getOwnerEmail();
-    emailRevealed = true;
-    emailOutput.textContent = addr;
-    revealBtn.hidden = true;
-    copyBtn.hidden = false;
-    mailtoLink.hidden = false;
-    mailtoLink.href = `mailto:${addr}?subject=${encodeURIComponent('Acquisition Inquiry — Vectus.si ($48,800)')}`;
-    copyBtn.focus();
-  });
-}
-
-if (copyBtn) {
-  copyBtn.addEventListener('click', async () => {
-    const addr = getOwnerEmail();
-    try {
-      await navigator.clipboard.writeText(addr);
-      const prev = copyLabel.textContent;
-      copyLabel.textContent = currentLang === 'fr' ? 'Copié !' : 'Copied!';
-      setTimeout(() => {
-        copyLabel.textContent = prev;
-      }, 1800);
-    } catch {
-      const range = document.createRange();
-      range.selectNodeContents(emailOutput);
-      const sel = window.getSelection();
-      sel?.removeAllRanges();
-      sel?.addRange(range);
-    }
-  });
-}
-
-// MWG Fallback for browsers without native <dialog closedby="any"> (e.g. Safari)
-if (contactDialog && !('closedBy' in HTMLDialogElement.prototype)) {
-  const isOutside = (e, dlg) => {
-    const r = dlg.getBoundingClientRect();
-    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-  };
-  let pressedOutside = false;
-  contactDialog.addEventListener('pointerdown', (e) => {
-    pressedOutside = isOutside(e, contactDialog);
-  });
-  contactDialog.addEventListener('pointerup', (e) => {
-    if (pressedOutside && isOutside(e, contactDialog)) {
-      contactDialog.close();
-    }
-  });
-}
-
-// Reset stale returnValue on close per MWG dialog guide
-if (contactDialog) {
-  contactDialog.addEventListener('close', () => {
-    contactDialog.returnValue = '';
-  });
-}
-
-// --- 2. Lightweight Geometric Vector Field Canvas ---
+// --- 2. Automatic Frontier Vector Field Canvas ---
 const canvas = document.getElementById('vector-field');
-const motionToggle = document.getElementById('motion-toggle');
-const iconPause = document.getElementById('icon-pause');
-const iconPlay = document.getElementById('icon-play');
 const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-let isPaused = reducedMotionQuery.matches;
-let rafId = 0;
-
-function updateMotionToggleUI() {
-  if (!motionToggle) return;
-  iconPause.hidden = isPaused;
-  iconPlay.hidden = !isPaused;
-  const label = isPaused
-    ? (currentLang === 'fr' ? 'Reprendre l’animation' : 'Play background motion')
-    : (currentLang === 'fr' ? 'Mettre l’animation en pause' : 'Pause background motion');
-  motionToggle.setAttribute('aria-label', label);
-  motionToggle.setAttribute('title', label);
-}
 
 if (canvas && canvas.getContext) {
   const ctx = canvas.getContext('2d', { alpha: true });
@@ -113,6 +32,7 @@ if (canvas && canvas.getContext) {
   let height = 0;
   let dpr = 1;
   let nodes = [];
+  let rafId = 0;
 
   function initNodes() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -122,24 +42,29 @@ if (canvas && canvas.getContext) {
     canvas.height = Math.floor(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const count = width < 768 ? 22 : 42;
-    nodes = Array.from({ length: count }, (_, i) => ({
-      x: (Math.sin(i * 12.9898) * 0.5 + 0.5) * width,
-      y: (Math.cos(i * 78.233) * 0.5 + 0.5) * height,
-      vx: ((i % 2 === 0 ? 1 : -1) * (0.12 + (i % 5) * 0.04)),
-      vy: ((i % 3 === 0 ? 1 : -1) * (0.1 + (i % 4) * 0.035)),
-      r: i % 6 === 0 ? 2.2 : 1.35,
-      accent: i % 7 === 0
-    }));
+    const count = width < 768 ? 28 : 54;
+    nodes = Array.from({ length: count }, (_, i) => {
+      const speed = 0.22 + (i % 5) * 0.08;
+      const angle = (i * 2.39996) % (Math.PI * 2);
+      return {
+        x: ((i * 73.13) % 100) / 100 * width,
+        y: ((i * 41.77) % 100) / 100 * height,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        r: i % 6 === 0 ? 2.4 : 1.4,
+        accent: i % 7 === 0
+      };
+    });
   }
 
   function drawFrame() {
     ctx.clearRect(0, 0, width, height);
-    const maxDist = width < 768 ? 115 : 155;
+    const maxDist = width < 768 ? 130 : 175;
+    const animate = !reducedMotionQuery.matches;
 
     for (let i = 0; i < nodes.length; i++) {
       const n = nodes[i];
-      if (!isPaused) {
+      if (animate) {
         n.x += n.vx;
         n.y += n.vy;
         if (n.x < 0 || n.x > width) n.vx *= -1;
@@ -152,8 +77,8 @@ if (canvas && canvas.getContext) {
         const dy = n.y - m.y;
         const distSq = dx * dx + dy * dy;
         if (distSq < maxDist * maxDist) {
-          const alpha = (1 - Math.sqrt(distSq) / maxDist) * 0.16;
-          ctx.strokeStyle = `rgba(34, 211, 238, ${alpha.toFixed(3)})`;
+          const alpha = (1 - Math.sqrt(distSq) / maxDist) * 0.28;
+          ctx.strokeStyle = `rgba(56, 189, 248, ${alpha.toFixed(3)})`;
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(n.x, n.y);
@@ -162,13 +87,13 @@ if (canvas && canvas.getContext) {
         }
       }
 
-      ctx.fillStyle = n.accent ? 'rgba(216, 249, 68, 0.65)' : 'rgba(34, 211, 238, 0.52)';
+      ctx.fillStyle = n.accent ? 'rgba(216, 249, 68, 0.85)' : 'rgba(56, 189, 248, 0.72)';
       ctx.beginPath();
       ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    if (!isPaused && !document.hidden) {
+    if (animate && !document.hidden) {
       rafId = requestAnimationFrame(drawFrame);
     }
   }
@@ -181,29 +106,18 @@ if (canvas && canvas.getContext) {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
       initNodes();
-      if (isPaused) drawFrame();
+      if (reducedMotionQuery.matches) drawFrame();
     }, 180);
   }, { passive: true });
 
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       cancelAnimationFrame(rafId);
-    } else if (!isPaused) {
+    } else if (!reducedMotionQuery.matches) {
       cancelAnimationFrame(rafId);
       rafId = requestAnimationFrame(drawFrame);
     }
   });
-
-  if (motionToggle) {
-    motionToggle.addEventListener('click', () => {
-      isPaused = !isPaused;
-      updateMotionToggleUI();
-      cancelAnimationFrame(rafId);
-      if (!isPaused) {
-        rafId = requestAnimationFrame(drawFrame);
-      }
-    });
-  }
 }
 
 // --- 3. Bilingual EN / FR Instant Switcher ---
@@ -213,75 +127,78 @@ const i18n = {
   fr: {
     skip: 'Aller au contenu principal',
     nav_si: 'Pourquoi .si',
-    nav_value: 'Valeur de l’actif',
+    nav_brand: 'Brandabilité',
     nav_acquire: 'Acquérir',
     nav_faq: 'FAQ',
-    nav_contact: 'Contact direct',
-    hero_badge: 'DISPONIBLE À L’ACQUISITION · .SI = SUPER INTELLIGENCE',
-    hero_sub: 'L’identité numérique phare de l’ère de la <strong>Super Intelligence</strong>. Six lettres d’une précision latine alliées à l’extension <strong>.si</strong> — conçue pour les laboratoires ASI, les systèmes d’intelligence autonome et la deep tech de rupture.',
+    hero_badge: 'DISPONIBLE · .SI = SUPER INTELLIGENCE',
+    hero_sub: 'L’identité numérique phare de l’ère de la <strong>Super Intelligence</strong>. Six lettres d’une précision architecturale associées à <strong>.si</strong>, pensées pour les laboratoires ASI, les systèmes d’intelligence autonome et la deep tech de pointe.',
     hero_cta_buy: 'Acquérir pour 48 800 $',
-    hero_cta_email: 'Contact privé (Email protégé)',
-    trust_escrow: 'Transfert sécurisé par séquestre',
+    hero_cta_email: 'Contacter par email',
     trust_markets: 'Spaceship · GoDaddy · Atom',
-    trust_fast: 'Transfert rapide par code Auth',
-    card_verified: 'Propriétaire vérifié',
+    trust_direct: 'Propriété directe vérifiée',
+    trust_fast: 'Achat immédiat sur plateforme',
+    card_tag: 'FICHE ACTIF · VECTUS.SI',
+    card_verified: 'Actif vérifié',
     card_price_label: 'Prix d’achat immédiat',
     spec_domain: 'Domaine',
-    spec_tld: 'Signification',
-    spec_length: 'Format',
-    spec_root: 'Étymologie',
-    spec_root_val: 'Latin : Vecteur · Trajectoire',
-    card_listed_on: 'Achat sécurisé disponible sur :',
+    spec_tld: 'Extension',
+    spec_length: 'Structure',
+    spec_length_val: '6 lettres, 2 syllabes',
+    spec_root: 'Origine',
+    spec_root_val: 'Latin : Vecteur, Trajectoire',
+    card_listed_on: 'Disponible exclusivement sur :',
     si_kicker: '01 / LE CHANGEMENT DE PARADIGME',
-    si_title: 'Après .ai vient <span class="accent-cyan">.si</span> — Super Intelligence.',
-    si_lead: 'Chaque révolution technologique s’ancre autour d’une signature en deux lettres. <strong>.ai</strong> a défini la première vague de l’Intelligence Artificielle. <strong>.si</strong> s’impose comme l’extension emblématique de la <strong>Super Intelligence</strong> et des architectures post-AGI.',
-    evo_com: 'L’ère de l’Internet commercial. Omniprésente, saturée, et désormais trop générique pour la frontière cognitive.',
-    evo_ai: 'L’essor de l’Intelligence Artificielle, avec des valorisations de domaines dépassant régulièrement plusieurs centaines de milliers de dollars.',
-    evo_si: '<strong>Super Intelligence.</strong> Une rareté absolue en deux lettres pour les laboratoires et plateformes qui bâtissent au-delà de l’intelligence humaine.',
-    val_kicker: '02 / ARCHITECTURE DE MARQUE STRATÉGIQUE',
-    val_title: 'Pourquoi Vectus.si impose une autorité immédiate.',
-    bento_1_title: 'Ancré dans « Vecteur » & Force Directionnelle',
-    bento_1_desc: 'Issu du latin <em>vectus</em> (porté, propulsé — racine de <strong>vecteur</strong>), le nom évoque naturellement les espaces vectoriels, l’orientation stratégique, les embeddings et la vélocité exponentielle.',
+    si_title: 'Après .ai vient <span class="accent-cyan">.si</span> pour Super Intelligence.',
+    si_lead: 'Chaque grande vague technologique s’impose par une signature en deux lettres. <strong>.ai</strong> a défini la première ère de l’Intelligence Artificielle. Aujourd’hui, <strong>.si</strong> s’affirme comme l’extension emblématique de la <strong>Super Intelligence</strong> et des architectures cognitives autonomes.',
+    evo_com: 'L’ère du web commercial. Universelle, mais totalement saturée pour bâtir une marque tech de rupture.',
+    evo_ai: 'La vague de l’Intelligence Artificielle, où les noms courts ont rapidement atteint des valorisations à six chiffres.',
+    evo_si_era: '2026+ · PROCHAIN HORIZON',
+    evo_si: '<strong>Super Intelligence.</strong> Une clarté rare en deux lettres pour les équipes qui conçoivent l’intelligence au-delà des modèles actuels.',
+    brand_kicker: '02 / BRANDABILITÉ D’EXCEPTION',
+    brand_title: 'Une identité forte conçue pour dominer sa catégorie.',
+    brand_lead: 'Une technologie majeure mérite un nom qui paraît évident dès la première seconde face aux investisseurs, aux ingénieurs et aux grands comptes. <strong>Vectus.si</strong> offre une distinction immédiate et une autorité durable dès le premier jour.',
+    prev_api: 'ENDPOINT API',
+    prev_exec: 'EMAIL DIRECTION',
+    prev_model: 'MODÈLE PHARE',
+    prev_cli: 'CLI DÉVELOPPEUR',
+    bento_1_tag: '01 · ÉTYMOLOGIE PRÉCISE',
+    bento_1_title: 'Ancré dans « Vecteur » et l’élan directionnel',
+    bento_1_desc: 'Issu du latin <em>vectus</em> (porté, propulsé, racine directe de <strong>vecteur</strong>), le nom évoque naturellement les espaces vectoriels, les embeddings neuronaux, la navigation autonome et la vélocité technologique.',
+    bento_2_tag: '6 LETTRES · 2 SYLLABES',
     bento_2_title: 'Mémorisation mondiale instantanée',
-    bento_2_desc: 'Deux syllabes nettes. Prononciation fluide en anglais, français et à l’international. Aucun tiret, aucune ambiguïté.',
-    bento_3_title: 'Taillé pour les leaders de catégorie',
-    bento_3_desc: 'Idéal pour un laboratoire de Super Intelligence, un OS d’agents autonomes, une infrastructure de calcul neuronal, la robotique ou un fonds deep-tech.',
-    bento_4_title: 'Un actif numérique unique au monde',
-    bento_4_desc: 'Il n’existera jamais qu’un seul <strong>Vectus.si</strong>. Alors que les capitaux mondiaux convergent vers la Super Intelligence, détenir cet actif exact en <code>.si</code> garantit un avantage de marque durable.',
-    acq_kicker: '03 / ACQUISITION SÉCURISÉE',
+    bento_2_desc: 'Court, net et fluide à prononcer en français, en anglais et à l’international. Aucun tiret, aucune ambiguïté orthographique, une retenue immédiate à l’oral.',
+    bento_3_tag: 'DIFFÉRENCIATION FORTE',
+    bento_3_title: 'Se démarquer instantanément de la masse .ai',
+    bento_3_desc: 'Alors que des milliers de startups se ressemblent avec des noms génériques, <strong>Vectus.si</strong> impose visuellement et conceptuellement une stature de leader technologique.',
+    bento_4_tag: '04 · IDENTITÉ POLYVALENTE',
+    bento_4_title: 'Taillé pour les projets ambitieux',
+    bento_4_desc: 'Aussi percutant pour un laboratoire de Super Intelligence, un système d’agents autonomes, un cloud de calcul vectoriel, la robotique avancée ou un fonds deep tech. Il n’existera jamais qu’un seul <code>Vectus.si</code>.',
+    acq_kicker: '03 / ACQUISITION',
     acq_title: 'Acquérez Vectus.si pour <span class="accent-lime">48 800 $</span>',
-    acq_lead: 'Choisissez votre plateforme de référence pour un achat immédiat protégé par séquestre, ou contactez directement le propriétaire pour une transaction privée.',
-    m_spaceship_desc: 'Registrar et marketplace nouvelle génération. Transfert automatisé rapide et protection acheteur intégrée.',
+    acq_lead: 'L’achat s’effectue exclusivement sur les trois plateformes de référence : <strong>Spaceship.com</strong>, <strong>GoDaddy.com</strong> et <strong>Atom.com</strong>. Aucun intermédiaire tiers externe n’est utilisé.',
+    m_spaceship_desc: 'Registrar et marketplace nouvelle génération avec transfert automatisé rapide et protection intégrée de la plateforme.',
     m_spaceship_cta: 'Acheter sur Spaceship.com',
-    m_godaddy_desc: 'Le leader mondial des noms de domaine (réseau Afternic), reconnu par les directions achats internationales.',
+    m_godaddy_desc: 'Le plus grand réseau mondial de noms de domaine, reconnu par les équipes achats internationales.',
     m_godaddy_cta: 'Acheter sur GoDaddy.com',
-    m_atom_desc: 'Marketplace premium dédiée aux marques tech à forte croissance, avec séquestre sécurisé et accompagnement corporate.',
+    m_atom_desc: 'Marketplace spécialisée dans les marques technologiques à forte croissance avec accompagnement dédié.',
     m_atom_cta: 'Acheter sur Atom.com',
-    direct_title: 'Vous préférez un échange direct ou un séquestre privé ?',
-    direct_desc: 'Contactez directement le propriétaire vérifié de <strong>Vectus.si</strong>. L’adresse email est masquée aux robots et révélée uniquement au clic.',
-    direct_btn: 'Afficher l’email du propriétaire',
-    faq_kicker: '04 / DOSSIER D’ACQUISITION & FAQ',
+    direct_title: 'Une question directe pour le propriétaire ?',
+    direct_desc: 'Cliquez sur l’icône email pour ouvrir directement votre messagerie avec l’adresse pré-remplie. L’achat reste exclusivement sur Spaceship.com, GoDaddy.com et Atom.com.',
+    direct_btn: 'Contacter par email',
+    faq_kicker: '04 / FAQ',
     faq_title: 'Questions fréquentes',
-    faq_q1: 'Que signifie l’extension .si dans l’univers de la Super Intelligence ?',
-    faq_a1: 'Dans l’écosystème technologique de pointe, <strong>.si</strong> désigne naturellement la <strong>Super Intelligence</strong> (Artificial Superintelligence / ASI). Tout comme <strong>.ai</strong> s’est imposé pour l’IA, <strong>.si</strong> positionne une marque au sommet de l’intelligence autonome de prochaine génération.',
-    faq_q2: 'Comment l’achat à 48 800 $ est-il sécurisé ?',
-    faq_a2: 'Vous pouvez finaliser l’acquisition avec protection acheteur complète sur <strong>Spaceship.com</strong>, <strong>GoDaddy.com</strong> ou <strong>Atom.com</strong>. Les fonds restent sous séquestre jusqu’au transfert effectif du domaine vers votre compte.',
-    faq_q3: 'Puis-je contacter le propriétaire avant d’acheter ?',
-    faq_a3: 'Oui. Cliquez sur l’icône email dans l’en-tête ou sur « Afficher l’email du propriétaire » pour révéler l’adresse protégée et discuter directement des modalités.',
-    faq_q4: 'Vectus.si est-il prêt pour un transfert immédiat ?',
-    faq_a4: 'Oui. Le domaine est actif, propre et détenu en direct. Dès validation du paiement via Spaceship, GoDaddy, Atom ou séquestre convenu, le transfert est lancé immédiatement (généralement finalisé en 24 à 72 h).',
-    footer_note: 'Actif numérique Super Intelligence · Prix : 48 800 $ USD',
-    footer_email: 'Email protégé',
-    modal_title: 'Contacter le propriétaire de Vectus.si',
-    modal_desc: 'Afin de bloquer les robots collecteurs de spam, l’adresse email est masquée dans le code source. Cliquez ci-dessous pour la révéler, la copier ou ouvrir votre messagerie.',
-    modal_reveal: 'Révéler l’adresse email',
-    modal_copy: 'Copier l’email',
-    modal_send: 'Ouvrir la messagerie',
-    modal_foot: 'Prix de référence : <strong>48 800 $ USD</strong> · Également disponible sur Spaceship.com, GoDaddy.com et Atom.com.'
+    faq_q1: 'Que signifie l’extension .si pour la Super Intelligence ?',
+    faq_a1: 'Dans l’univers technologique avancé, <strong>.si</strong> désigne naturellement la <strong>Super Intelligence</strong> (Artificial Superintelligence / ASI). Comme <strong>.ai</strong> pour l’IA, <strong>.si</strong> place immédiatement une marque à la pointe de l’intelligence autonome.',
+    faq_q2: 'Sur quelles plateformes puis-je acheter Vectus.si ?',
+    faq_a2: 'Vectus.si est proposé à <strong>48 800 $ USD</strong> exclusivement sur <strong>Spaceship.com</strong>, <strong>GoDaddy.com</strong> et <strong>Atom.com</strong>. Aucun service externe tel qu’Escrow.com n’est utilisé.',
+    faq_q3: 'Pourquoi Vectus.si est-il un nom particulièrement brandable ?',
+    faq_a3: 'Vectus est court (six lettres), percutant, prononçable partout dans le monde et issu de la racine latine de <strong>vecteur</strong>. Associé à <strong>.si</strong>, il offre à un projet tech une identité forte, crédible et immédiatement différenciante.',
+    faq_q4: 'Comment contacter directement le propriétaire ?',
+    faq_a4: 'Cliquez sur n’importe quelle icône email de la page pour ouvrir votre logiciel de messagerie avec l’adresse du propriétaire déjà renseignée, tout en protégeant l’adresse contre les robots de spam.',
+    footer_note: 'Actif numérique Super Intelligence · 48 800 $ USD'
   }
 };
 
-// Store default English strings once on load
 const enDefaults = {};
 document.querySelectorAll('[data-i18n]').forEach((el) => {
   enDefaults[el.dataset.i18n] = el.innerHTML;
@@ -311,7 +228,6 @@ function setLanguage(lang) {
       lang === 'fr' ? 'Switch language to English' : 'Passer en français'
     );
   }
-  updateMotionToggleUI();
 }
 
 if (langToggle) {
@@ -319,5 +235,3 @@ if (langToggle) {
     setLanguage(currentLang === 'en' ? 'fr' : 'en');
   });
 }
-
-updateMotionToggleUI();

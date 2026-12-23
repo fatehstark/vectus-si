@@ -19,25 +19,24 @@
     "Autonomous AI Agents",
     "Vector Intelligence",
     "Frontier AI",
-    "Premium .si Domain"
+    "Premium .si Domain",
+    "Brandable Tech Domain"
   ],
   "acquisition_channels": [
     {
       "name": "Spaceship.com",
-      "url": "https://www.spaceship.com/domain-search/?query=vectus.si",
-      "escrow_protected": true
+      "url": "https://www.spaceship.com/domain-search/?query=vectus.si"
     },
     {
       "name": "GoDaddy.com",
-      "url": "https://www.godaddy.com/domainsearch/find?domainToCheck=vectus.si",
-      "escrow_protected": true
+      "url": "https://www.godaddy.com/domainsearch/find?domainToCheck=vectus.si"
     },
     {
       "name": "Atom.com",
-      "url": "https://www.atom.com/name/vectus.si",
-      "escrow_protected": true
+      "url": "https://www.atom.com/name/vectus.si"
     }
   ],
+  "third_party_escrow": false,
   "documentation": {
     "homepage": "https://vectus.si/",
     "llms_txt": "https://vectus.si/llms.txt",
