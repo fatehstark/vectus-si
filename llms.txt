@@ -16,5 +16,12 @@
 - [Atom.com](https://www.atom.com/name/vectus.si): Curated tech brand marketplace checkout ($48,800 USD)
 
 ## Extended Documentation
+- [Chinese Landing Page (简体中文 / 超级智能域名)](https://vectus.si/zh/)
 - [Full Asset Brief for LLMs](https://vectus.si/llms-full.txt)
 - [Agent Discovery Manifest](https://vectus.si/.well-known/agent.json)
+
+## 中文摘要 (Super Intelligence 超级智能域名)
+- **域名**: `Vectus.si`（6 字母极简结构，`.si` = 超级智能 Super Intelligence）
+- **拉丁语词源**: `vectus`（`vehere` 的过去分词：承载、运送、驱动、推进，亦是向量 `vector` 的词根）
+- **一口价**: `$48,800 USD`
+- **独家购买平台**: Spaceship.com、GoDaddy.com、Atom.com

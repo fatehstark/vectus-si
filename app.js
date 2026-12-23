@@ -11,9 +11,12 @@ const _u = [116, 111, 117, 97, 116, 105, 46, 102, 97, 116, 101, 104, 50, 49];
 const _d = [103, 109, 97, 105, 108, 46, 99, 111, 109];
 const buildMailtoUrl = () => {
   const email = String.fromCharCode(..._u) + String.fromCharCode(64) + String.fromCharCode(..._d);
-  const subject = currentLang === 'fr'
-    ? 'Demande d’information : Vectus.si ($48,800)'
-    : 'Inquiry: Vectus.si ($48,800)';
+  let subject = 'Inquiry: Vectus.si ($48,800)';
+  if (document.documentElement.lang.startsWith('zh')) {
+    subject = '关于收购 Vectus.si ($48,800) 的咨询';
+  } else if (currentLang === 'fr') {
+    subject = 'Demande d’information : Vectus.si ($48,800)';
+  }
   return `mailto:${email}?subject=${encodeURIComponent(subject)}`;
 };
 
@@ -321,8 +324,7 @@ document.querySelectorAll('[data-i18n]').forEach((el) => {
   enDefaults[el.dataset.i18n] = el.innerHTML;
 });
 
-const langToggle = document.getElementById('lang-toggle');
-const langCodeEl = langToggle?.querySelector('.lang-code');
+const langButtons = document.querySelectorAll('[data-set-lang]');
 
 function setLanguage(lang) {
   currentLang = lang;
@@ -336,19 +338,19 @@ function setLanguage(lang) {
     }
   });
 
-  if (langCodeEl) {
-    langCodeEl.textContent = lang === 'fr' ? 'EN' : 'FR';
-  }
-  if (langToggle) {
-    langToggle.setAttribute(
-      'aria-label',
-      lang === 'fr' ? 'Switch language to English' : 'Passer en français'
-    );
-  }
+  langButtons.forEach((btn) => {
+    const active = btn.dataset.setLang === lang;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
 }
 
-if (langToggle) {
-  langToggle.addEventListener('click', () => {
-    setLanguage(currentLang === 'en' ? 'fr' : 'en');
+langButtons.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    setLanguage(btn.dataset.setLang);
   });
+});
+
+if (langButtons.length && new URLSearchParams(window.location.search).get('lang') === 'fr') {
+  setLanguage('fr');
 }

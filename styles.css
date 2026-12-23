@@ -160,42 +160,63 @@ summary {
   gap: 0.55rem;
 }
 
-.lang-pill,
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem;
+  border-radius: 0.65rem;
+  border: 1px solid var(--border-subtle);
+  background: rgba(15, 21, 36, 0.82);
+  gap: 0.15rem;
+}
+
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2rem;
+  padding-inline: 0.55rem;
+  border-radius: 0.45rem;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition:
+    color 150ms var(--ease-hover),
+    background-color 150ms var(--ease-hover);
+}
+
+.lang-btn:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.lang-btn.is-active {
+  background: rgba(56, 189, 248, 0.18);
+  color: var(--accent-cyan-bright);
+}
+
 .mail-icon-btn,
 .footer-mail-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 2.4rem;
+  width: 2.4rem;
   height: 2.4rem;
-  padding-inline: 0.65rem;
+  padding: 0;
   border-radius: 0.6rem;
-  border: 1px solid var(--border-subtle);
-  background: rgba(15, 21, 36, 0.78);
-  color: var(--text-secondary);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 600;
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  background: rgba(56, 189, 248, 0.1);
+  color: var(--accent-cyan);
   transition:
     color 150ms var(--ease-hover),
     border-color 150ms var(--ease-hover),
     background-color 150ms var(--ease-hover),
+    box-shadow 150ms var(--ease-hover),
     transform 100ms var(--ease-hover);
-}
-
-.lang-pill:hover {
-  color: var(--text-primary);
-  border-color: var(--border-strong);
-  background: rgba(30, 41, 59, 0.85);
-}
-
-.mail-icon-btn,
-.footer-mail-icon {
-  width: 2.4rem;
-  padding: 0;
-  color: var(--accent-cyan);
-  border-color: rgba(56, 189, 248, 0.34);
-  background: rgba(56, 189, 248, 0.1);
 }
 
 .mail-icon-btn:hover,
@@ -206,7 +227,6 @@ summary {
   box-shadow: 0 0 18px -4px rgba(56, 189, 248, 0.5);
 }
 
-.lang-pill:active,
 .mail-icon-btn:active,
 .footer-mail-icon:active {
   transform: scale(0.96);
