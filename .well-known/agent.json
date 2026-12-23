@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "name": "Vectus.si",
+  "type": "premium_domain_asset",
+  "domain": "vectus.si",
+  "tld": ".si",
+  "tld_positioning": "Super Intelligence (ASI / AGI)",
+  "tagline": "The flagship digital identity for the Super Intelligence era.",
+  "price": {
+    "amount": 48800,
+    "currency": "USD",
+    "availability": "available"
+  },
+  "topics": [
+    "Super Intelligence",
+    "Artificial Superintelligence",
+    "ASI",
+    "AGI",
+    "Autonomous AI Agents",
+    "Vector Intelligence",
+    "Frontier AI",
+    "Premium .si Domain"
+  ],
+  "acquisition_channels": [
+    {
+      "name": "Spaceship.com",
+      "url": "https://www.spaceship.com/domain-search/?query=vectus.si",
+      "escrow_protected": true
+    },
+    {
+      "name": "GoDaddy.com",
+      "url": "https://www.godaddy.com/domainsearch/find?domainToCheck=vectus.si",
+      "escrow_protected": true
+    },
+    {
+      "name": "Atom.com",
+      "url": "https://www.atom.com/name/vectus.si",
+      "escrow_protected": true
+    }
+  ],
+  "documentation": {
+    "homepage": "https://vectus.si/",
+    "llms_txt": "https://vectus.si/llms.txt",
+    "llms_full_txt": "https://vectus.si/llms-full.txt",
+    "sitemap": "https://vectus.si/sitemap.xml"
+  }
+}
