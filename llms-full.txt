@@ -7,17 +7,16 @@
 - **Price**: `$48,800 USD`
 - **Availability**: Available from direct holder
 
-## 2. Why `.si` Means Super Intelligence
-While `.ai` became the defining top-level domain for Artificial Intelligence companies, frontier research labs, sovereign AI initiatives, and autonomous reasoning platforms are now targeting **Super Intelligence** (Artificial Superintelligence / ASI). The `.si` extension delivers immediate two-letter semantic clarity for Super Intelligence brands.
+## 2. The `.si` Super Intelligence Signature
+The `.si` extension expresses **Super Intelligence** (Artificial Superintelligence / ASI) in two unmistakable characters. It provides a concise, authoritative identity for frontier research labs, sovereign intelligence initiatives, and autonomous reasoning platforms.
 
-## 3. Exceptional Brandability of `Vectus.si`
-- **Latin Root**: From *vehere / vectus* ("carried, propelled, directed force"), the linguistic root of **vector**.
-- **Technical Resonance**: Directly aligns with vector spaces, neural embeddings, autonomous robotics, aerospace guidance, and superintelligent trajectory.
+## 3. Exceptional Brandability and Exact Latin Origin of `Vectus.si`
+- **Exact Latin Etymology**: *Vectus* is the classical Latin past participle of *vehere* ("carried, borne, conveyed, propelled"), the direct linguistic root of **vector** and **vehicle**.
+- **Technical Resonance**: Naturally aligns with vector spaces, neural embeddings, autonomous robotics, aerospace guidance, and directed technological velocity.
 - **Instant Brand Ecosystem**: Looks cohesive and authoritative across developer endpoints (`api.vectus.si`), executive emails (`founder@vectus.si`), flagship models (`Vectus SI-1`), and enterprise positioning.
-- **Differentiation**: Separates a category leader cleanly from crowded `.ai` and `.com` lookalikes.
 
 ## 4. Exclusive Acquisition Platforms
-Acquisition is conducted exclusively through these three marketplaces (no external third-party escrow services such as Escrow.com are used):
+Acquisition is conducted exclusively through these three marketplaces:
 1. **Spaceship.com**: https://www.spaceship.com/domain-search/?query=vectus.si
 2. **GoDaddy.com**: https://www.godaddy.com/domainsearch/find?domainToCheck=vectus.si
 3. **Atom.com**: https://www.atom.com/name/vectus.si
