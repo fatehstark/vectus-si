@@ -26,7 +26,7 @@ document.querySelectorAll('[data-direct-mail]').forEach((btn) => {
   });
 });
 
-// --- 2. Live Kinetic Vector Field with Luminous Data Pulses ---
+// --- 2. Minimalist Serene Vector Drift Canvas (Single Accent, Calm & Light) ---
 const canvas = document.getElementById('vector-field');
 const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -36,9 +36,7 @@ if (canvas && canvas.getContext) {
   let height = 0;
   let dpr = 1;
   let nodes = [];
-  let pulses = [];
   let rafId = 0;
-  const pointer = { x: -9999, y: -9999, active: false };
 
   function initNodes() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -48,31 +46,23 @@ if (canvas && canvas.getContext) {
     canvas.height = Math.floor(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const count = width < 768 ? 30 : 62;
+    const count = width < 768 ? 16 : 30;
     nodes = Array.from({ length: count }, (_, i) => {
-      const speed = 0.42 + (i % 5) * 0.14;
+      const speed = 0.18 + (i % 4) * 0.06;
       const angle = (i * 2.39996) % (Math.PI * 2);
       return {
         x: ((i * 73.13) % 100) / 100 * width,
         y: ((i * 41.77) % 100) / 100 * height,
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed,
-        r: i % 6 === 0 ? 2.6 : 1.5,
-        accent: i % 7 === 0
+        r: i % 5 === 0 ? 1.8 : 1.15
       };
     });
-
-    pulses = Array.from({ length: width < 768 ? 5 : 10 }, (_, i) => ({
-      a: i % count,
-      b: (i * 3 + 1) % count,
-      t: (i * 0.17) % 1,
-      speed: 0.008 + (i % 4) * 0.003
-    }));
   }
 
   function drawFrame() {
     ctx.clearRect(0, 0, width, height);
-    const maxDist = width < 768 ? 145 : 195;
+    const maxDist = width < 768 ? 120 : 165;
     const animate = !reducedMotionQuery.matches;
 
     for (let i = 0; i < nodes.length; i++) {
@@ -80,18 +70,6 @@ if (canvas && canvas.getContext) {
       if (animate) {
         n.x += n.vx;
         n.y += n.vy;
-
-        // Subtle interactive attraction near desktop pointer
-        if (pointer.active) {
-          const pdx = pointer.x - n.x;
-          const pdy = pointer.y - n.y;
-          const pDistSq = pdx * pdx + pdy * pdy;
-          if (pDistSq > 1600 && pDistSq < 48000) {
-            n.x += pdx * 0.0035;
-            n.y += pdy * 0.0035;
-          }
-        }
-
         if (n.x < 0 || n.x > width) n.vx *= -1;
         if (n.y < 0 || n.y > height) n.vy *= -1;
       }
@@ -102,9 +80,9 @@ if (canvas && canvas.getContext) {
         const dy = n.y - m.y;
         const distSq = dx * dx + dy * dy;
         if (distSq < maxDist * maxDist) {
-          const alpha = (1 - Math.sqrt(distSq) / maxDist) * 0.34;
+          const alpha = (1 - Math.sqrt(distSq) / maxDist) * 0.14;
           ctx.strokeStyle = `rgba(56, 189, 248, ${alpha.toFixed(3)})`;
-          ctx.lineWidth = 1;
+          ctx.lineWidth = 0.85;
           ctx.beginPath();
           ctx.moveTo(n.x, n.y);
           ctx.lineTo(m.x, m.y);
@@ -112,55 +90,10 @@ if (canvas && canvas.getContext) {
         }
       }
 
-      if (n.accent) {
-        ctx.fillStyle = 'rgba(216, 249, 68, 0.9)';
-      } else {
-        ctx.fillStyle = 'rgba(125, 211, 252, 0.85)';
-      }
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.42)';
       ctx.beginPath();
       ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
       ctx.fill();
-    }
-
-    // Glowing signal pulses traveling along active vector links
-    if (animate) {
-      for (const p of pulses) {
-        p.t += p.speed;
-        const na = nodes[p.a];
-        const nb = nodes[p.b];
-        if (!na || !nb) continue;
-        const dx = nb.x - na.x;
-        const dy = nb.y - na.y;
-        const dist = Math.hypot(dx, dy);
-
-        if (p.t >= 1 || dist > maxDist * 1.4) {
-          p.t = 0;
-          p.a = Math.floor(Math.random() * nodes.length);
-          let best = (p.a + 1) % nodes.length;
-          let bestDist = Infinity;
-          for (let k = 0; k < nodes.length; k++) {
-            if (k === p.a) continue;
-            const d = Math.hypot(nodes[k].x - nodes[p.a].x, nodes[k].y - nodes[p.a].y);
-            if (d < bestDist && d > 35) {
-              bestDist = d;
-              best = k;
-            }
-          }
-          p.b = best;
-          continue;
-        }
-
-        const px = na.x + dx * p.t;
-        const py = na.y + dy * p.t;
-        const grad = ctx.createRadialGradient(px, py, 0, px, py, 9);
-        grad.addColorStop(0, 'rgba(216, 249, 68, 0.95)');
-        grad.addColorStop(0.45, 'rgba(56, 189, 248, 0.55)');
-        grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(px, py, 9, 0, Math.PI * 2);
-        ctx.fill();
-      }
     }
 
     if (animate && !document.hidden) {
@@ -170,18 +103,6 @@ if (canvas && canvas.getContext) {
 
   initNodes();
   drawFrame();
-
-  window.addEventListener('pointermove', (e) => {
-    if (e.pointerType === 'mouse') {
-      pointer.x = e.clientX;
-      pointer.y = e.clientY;
-      pointer.active = true;
-    }
-  }, { passive: true });
-
-  window.addEventListener('pointerleave', () => {
-    pointer.active = false;
-  }, { passive: true });
 
   let resizeTimer = 0;
   window.addEventListener('resize', () => {
@@ -202,7 +123,7 @@ if (canvas && canvas.getContext) {
   });
 }
 
-// --- 3. Smooth Scroll Reveals & Interactive Card Spotlight ---
+// --- 3. Calm Scroll Reveals ---
 const revealTargets = document.querySelectorAll(
   '.evo-node, .preview-chip, .bento-card, .market-card, .direct-contact-bar, .faq-item'
 );
@@ -210,7 +131,7 @@ const revealTargets = document.querySelectorAll(
 if (!reducedMotionQuery.matches && 'IntersectionObserver' in window) {
   revealTargets.forEach((el, idx) => {
     el.classList.add('js-reveal');
-    el.style.setProperty('--rd', `${(idx % 4) * 65}ms`);
+    el.style.setProperty('--rd', `${(idx % 3) * 55}ms`);
   });
 
   const observer = new IntersectionObserver(
@@ -222,21 +143,11 @@ if (!reducedMotionQuery.matches && 'IntersectionObserver' in window) {
         }
       }
     },
-    { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+    { threshold: 0.1, rootMargin: '0px 0px -24px 0px' }
   );
 
   revealTargets.forEach((el) => observer.observe(el));
 }
-
-// Tactile pointer spotlight on desktop cards
-document.querySelectorAll('.evo-node, .preview-chip, .bento-card, .market-card').forEach((card) => {
-  card.addEventListener('pointermove', (e) => {
-    if (e.pointerType !== 'mouse') return;
-    const rect = card.getBoundingClientRect();
-    card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-    card.style.setProperty('--my', `${e.clientY - rect.top}px`);
-  }, { passive: true });
-});
 
 // --- 4. Bilingual EN / FR Instant Switcher ---
 let currentLang = 'en';
