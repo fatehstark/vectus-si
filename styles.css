@@ -1,18 +1,16 @@
-/* Vectus.si — Minimalist Frontier Tech Design System
- * Palette (strictly 2 major + 1 minor):
- *   Major 1: Deep Calm Obsidian (#090B10) & Hairline Surfaces (#0F131B)
- *   Major 2: Crisp Alabaster White (#F8FAFC) & Calm Slate (#94A3B8)
- *   Minor 1: Signal Ice Blue (#38BDF8) used with restraint
- * Typography: Plus Jakarta Sans (clean geometric) + JetBrains Mono (technical specs)
- * Motion: Light, calm, compositor-only (opacity & transform), effortless to scan.
+/* Vectus.si — Swiss Editorial Minimalist Tech (Light Mode)
+ * Palette (strictly 2 major + 1 refined minor accent):
+ *   Major 1: Crisp White (#FFFFFF) & Soft Paper (#F7F7F8)
+ *   Major 2: Refined Charcoal (#18181B) & Slate Grey (#52525B / #71717A)
+ *   Minor 1: Blue-Violet / Indigo (#4F46E5) used with surgical restraint
+ * Layout: Open editorial typography & hairline rules (no heavy card boxes everywhere)
+ * Typography: DM Sans (refined, light-footed geometric) + JetBrains Mono (delicate metadata)
  */
 
-/* Minimalist Ambient Layer: subtle dot-vector canvas + whisper-soft top vignette */
-.tech-grid-bg {
-  display: none;
-}
-
-.aurora-beam {
+.tech-grid-bg,
+.aurora-beam,
+.card-border-beam,
+.card-scanner-line {
   display: none;
 }
 
@@ -23,7 +21,7 @@
   height: 100%;
   z-index: -2;
   pointer-events: none;
-  opacity: 0.65;
+  opacity: 0.55;
 }
 
 .horizon-glow {
@@ -31,7 +29,7 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(55% 35% at 50% 0%, rgba(56, 189, 248, 0.08), transparent 72%);
+  background: radial-gradient(60% 35% at 50% 0%, rgba(79, 70, 229, 0.045), transparent 70%);
 }
 
 /* Utilities */
@@ -43,7 +41,7 @@
 
 .accent-cyan,
 .accent-lime {
-  color: var(--accent-cyan);
+  color: var(--accent);
 }
 
 a,
@@ -53,18 +51,18 @@ summary {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent-cyan);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
-/* Header — Ultra-clean, airy */
+/* Header — Whisper-clean, light glass */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 40;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  background: rgba(9, 11, 16, 0.84);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, 0.86);
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -73,7 +71,7 @@ summary {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  min-height: 4.5rem;
+  min-height: 4rem;
 }
 
 .brand-mark {
@@ -85,25 +83,25 @@ summary {
 
 .brand-text {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.22rem;
-  letter-spacing: -0.03em;
+  font-weight: 600;
+  font-size: 1.08rem;
+  letter-spacing: -0.025em;
 }
 
 .brand-tld {
-  color: var(--accent-cyan);
+  color: var(--accent);
 }
 
 .header-nav {
   display: flex;
   align-items: center;
-  gap: 2.25rem;
+  gap: 2rem;
 }
 
 .header-nav a {
   color: var(--text-secondary);
   text-decoration: none;
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   font-weight: 500;
   transition: color 150ms var(--ease-hover);
 }
@@ -115,32 +113,32 @@ summary {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.5rem;
 }
 
 .lang-switch {
   display: inline-flex;
   align-items: center;
-  padding: 0.2rem;
-  border-radius: 0.55rem;
+  padding: 0.18rem;
+  border-radius: 999px;
   border: 1px solid var(--border-subtle);
-  background: rgba(15, 19, 27, 0.9);
-  gap: 0.12rem;
+  background: var(--bg-subtle);
+  gap: 0.1rem;
 }
 
 .lang-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 1.9rem;
+  height: 1.7rem;
   padding-inline: 0.52rem;
-  border-radius: 0.4rem;
+  border-radius: 999px;
   border: none;
   background: transparent;
-  color: var(--text-secondary);
+  color: var(--text-muted);
   text-decoration: none;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.7rem;
   font-weight: 500;
   transition:
     color 150ms var(--ease-hover),
@@ -152,8 +150,9 @@ summary {
 }
 
 .lang-btn.is-active {
-  background: rgba(56, 189, 248, 0.14);
-  color: var(--accent-cyan);
+  background: #FFFFFF;
+  color: var(--text-primary);
+  box-shadow: 0 1px 2px rgba(24, 24, 27, 0.08);
 }
 
 .mail-icon-btn,
@@ -161,12 +160,12 @@ summary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.3rem;
-  height: 2.3rem;
+  width: 2.15rem;
+  height: 2.15rem;
   padding: 0;
-  border-radius: 0.55rem;
+  border-radius: 999px;
   border: 1px solid var(--border-subtle);
-  background: rgba(15, 19, 27, 0.9);
+  background: #FFFFFF;
   color: var(--text-primary);
   transition:
     color 150ms var(--ease-hover),
@@ -177,9 +176,9 @@ summary {
 
 .mail-icon-btn:hover,
 .footer-mail-icon:hover {
-  border-color: rgba(56, 189, 248, 0.5);
-  color: var(--accent-cyan);
-  background: rgba(56, 189, 248, 0.08);
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(79, 70, 229, 0.05);
 }
 
 .mail-icon-btn:active,
@@ -187,22 +186,22 @@ summary {
   transform: scale(0.96);
 }
 
-/* Hero Section — Generous Whitespace & Instant Scannability */
+/* Hero Section — Airy, Delicate, Swiss Proportions */
 .hero {
-  padding-block: clamp(4.5rem, 10vw, 7.5rem) clamp(4rem, 8vw, 6.5rem);
+  padding-block: clamp(4.25rem, 9vw, 6.75rem) clamp(3.75rem, 7vw, 5.75rem);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-anim {
-    animation: gentle-rise 560ms var(--ease-out-expo) both;
+    animation: refined-enter 540ms var(--ease-out-expo) both;
     animation-delay: var(--d, 0ms);
   }
 }
 
-@keyframes gentle-rise {
+@keyframes refined-enter {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -212,20 +211,20 @@ summary {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.88fr);
-  gap: clamp(2.5rem, 6vw, 4.75rem);
-  align-items: center;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr);
+  gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: start;
 }
 
 .status-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  padding: 0.38rem 0.85rem;
+  gap: 0.5rem;
+  padding: 0.3rem 0.75rem;
   border-radius: 999px;
   border: 1px solid var(--border-subtle);
-  background: rgba(15, 19, 27, 0.85);
-  font-size: clamp(0.64rem, 2.6vw, 0.72rem);
+  background: var(--bg-subtle);
+  font-size: clamp(0.62rem, 2.5vw, 0.69rem);
   letter-spacing: 0.06em;
   color: var(--text-secondary);
   margin-bottom: 1.75rem;
@@ -235,8 +234,8 @@ summary {
 .pulse-dot {
   position: relative;
   display: inline-flex;
-  width: 0.48rem;
-  height: 0.48rem;
+  width: 0.42rem;
+  height: 0.42rem;
   flex-shrink: 0;
 }
 
@@ -245,20 +244,20 @@ summary {
   width: 100%;
   height: 100%;
   border-radius: 999px;
-  background: var(--accent-cyan);
+  background: var(--accent);
 }
 
 .pulse-ring {
   position: absolute;
   inset: 0;
   border-radius: 999px;
-  background: var(--accent-cyan);
-  opacity: 0.5;
+  background: var(--accent);
+  opacity: 0.4;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .pulse-ring {
-    animation: soft-ping 2.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+    animation: soft-ping 2.8s cubic-bezier(0, 0, 0.2, 1) infinite;
   }
 }
 
@@ -270,12 +269,13 @@ summary {
 }
 
 .hero-title {
-  margin: 0 0 1.35rem;
+  margin: 0 0 1.25rem;
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(3.35rem, 8.2vw, 5.75rem);
-  line-height: 1;
+  font-weight: 600;
+  font-size: clamp(2.65rem, 5.4vw, 4rem);
+  line-height: 1.04;
   letter-spacing: -0.04em;
+  color: var(--text-primary);
 }
 
 .domain-word {
@@ -283,15 +283,16 @@ summary {
 }
 
 .domain-tld {
-  color: var(--accent-cyan);
+  color: var(--accent);
 }
 
 .hero-subtitle {
-  margin: 0 0 2.25rem;
-  max-width: 50ch;
-  font-size: clamp(1rem, 1.6vw, 1.125rem);
+  margin: 0 0 2rem;
+  max-width: 48ch;
+  font-size: clamp(0.95rem, 1.4vw, 1.04rem);
   color: var(--text-secondary);
-  line-height: 1.72;
+  line-height: 1.75;
+  font-weight: 400;
 }
 
 .hero-subtitle strong {
@@ -302,41 +303,43 @@ summary {
 .hero-cta-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.85rem;
-  margin-bottom: 2.25rem;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
 }
 
-/* Minimalist High-Contrast Buttons (Major White/Dark + Minor Cyan) */
+/* Delicate High-Craft Buttons */
 .btn-primary,
 .btn-secondary,
 .btn-market {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
-  min-height: 3rem;
-  padding: 0.72rem 1.4rem;
-  border-radius: 0.65rem;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.62rem 1.3rem;
+  border-radius: 999px;
   font-family: var(--font-sans);
-  font-size: 0.92rem;
-  font-weight: 600;
+  font-size: 0.88rem;
+  font-weight: 500;
   text-decoration: none;
   border: 1px solid transparent;
   transition:
     transform 150ms var(--ease-hover),
     background-color 150ms var(--ease-hover),
     border-color 150ms var(--ease-hover),
-    color 150ms var(--ease-hover);
+    color 150ms var(--ease-hover),
+    box-shadow 150ms var(--ease-hover);
 }
 
 .btn-primary {
   background: var(--text-primary);
-  color: #090B10;
+  color: #FFFFFF;
 }
 
 .btn-primary:hover {
-  background: #FFFFFF;
+  background: var(--accent);
   transform: translateY(-1px);
+  box-shadow: 0 6px 20px -6px rgba(79, 70, 229, 0.45);
 }
 
 .btn-primary:active {
@@ -344,14 +347,14 @@ summary {
 }
 
 .btn-secondary {
-  background: transparent;
+  background: #FFFFFF;
   color: var(--text-primary);
   border-color: var(--border-strong);
 }
 
 .btn-secondary:hover {
-  border-color: var(--accent-cyan);
-  color: var(--accent-cyan);
+  border-color: var(--text-primary);
+  background: var(--bg-subtle);
   transform: translateY(-1px);
 }
 
@@ -362,58 +365,32 @@ summary {
 .hero-trust-strip {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem 1.75rem;
+  gap: 0.6rem 1.5rem;
   color: var(--text-muted);
-  font-size: 0.84rem;
+  font-size: 0.8rem;
 }
 
 .trust-item {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.38rem;
 }
 
 .trust-item svg {
-  color: var(--accent-cyan);
+  color: var(--accent);
   flex-shrink: 0;
 }
 
-/* Valuation Card — Clean Swiss-Tech Precision */
+/* Valuation Sheet — Crisp Paper Elevation (the ONLY elevated sheet in the hero) */
 .valuation-card {
   position: relative;
-  overflow: hidden;
-  padding: 2rem;
-  border-radius: 1rem;
-  background: var(--bg-surface);
+  padding: 1.75rem 1.85rem;
+  border-radius: 0.85rem;
+  background: #FFFFFF;
   border: 1px solid var(--border-subtle);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 20px 50px -24px rgba(0, 0, 0, 0.7);
-}
-
-.card-border-beam {
-  display: none;
-}
-
-.card-scanner-line {
-  position: absolute;
-  top: 0;
-  left: -35%;
-  width: 35%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.75), transparent);
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .card-scanner-line {
-    animation: subtle-scan 6.5s linear infinite;
-  }
-}
-
-@keyframes subtle-scan {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(400%); }
+    0 1px 2px rgba(24, 24, 27, 0.04),
+    0 12px 32px -12px rgba(24, 24, 27, 0.08);
 }
 
 .card-top-row {
@@ -421,12 +398,12 @@ summary {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  margin-bottom: 1.6rem;
+  margin-bottom: 1.4rem;
 }
 
 .mono-tag {
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
+  font-size: 0.66rem;
+  letter-spacing: 0.09em;
   color: var(--text-muted);
   text-transform: uppercase;
 }
@@ -434,59 +411,58 @@ summary {
 .verified-chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.24rem 0.6rem;
+  gap: 0.3rem;
+  padding: 0.2rem 0.55rem;
   border-radius: 999px;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 500;
   white-space: nowrap;
   flex-shrink: 0;
-  color: var(--accent-cyan);
-  background: rgba(56, 189, 248, 0.08);
-  border: 1px solid rgba(56, 189, 248, 0.22);
+  color: var(--accent);
+  background: rgba(79, 70, 229, 0.07);
 }
 
 .price-block {
-  padding-bottom: 1.5rem;
-  margin-bottom: 1.5rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.25rem;
   border-bottom: 1px solid var(--border-subtle);
 }
 
 .price-label {
   display: block;
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   color: var(--text-muted);
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.2rem;
 }
 
 .price-figure {
   display: flex;
   align-items: baseline;
-  gap: 0.25rem;
+  gap: 0.2rem;
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(2.4rem, 4vw, 3rem);
-  line-height: 1.05;
+  font-weight: 600;
+  font-size: clamp(2rem, 3.2vw, 2.5rem);
+  line-height: 1.08;
   letter-spacing: -0.035em;
   color: var(--text-primary);
 }
 
 .price-figure .currency {
-  color: var(--accent-cyan);
+  color: var(--accent);
 }
 
 .price-figure .usd-code {
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: 0.76rem;
   font-weight: 500;
   color: var(--text-muted);
-  margin-left: 0.3rem;
+  margin-left: 0.25rem;
 }
 
 .spec-list {
-  margin: 0 0 1.6rem;
+  margin: 0 0 1.4rem;
   display: grid;
-  gap: 0.85rem;
+  gap: 0.7rem;
 }
 
 .spec-row {
@@ -494,7 +470,7 @@ summary {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  font-size: 0.86rem;
+  font-size: 0.82rem;
 }
 
 .spec-row dt {
@@ -509,34 +485,34 @@ summary {
 }
 
 .card-markets-mini {
-  padding-top: 1.35rem;
+  padding-top: 1.2rem;
   border-top: 1px solid var(--border-subtle);
 }
 
 .mini-label {
   display: block;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   color: var(--text-muted);
-  margin-bottom: 0.7rem;
+  margin-bottom: 0.65rem;
 }
 
 .mini-pills {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.45rem;
+  gap: 0.4rem;
 }
 
 .market-mini-pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.48rem 0.35rem;
-  border-radius: 0.5rem;
-  background: transparent;
+  padding: 0.42rem 0.3rem;
+  border-radius: 0.45rem;
+  background: var(--bg-subtle);
   border: 1px solid var(--border-subtle);
-  color: var(--text-secondary);
+  color: var(--text-primary);
   text-decoration: none;
-  font-size: clamp(0.71rem, 2.7vw, 0.78rem);
+  font-size: clamp(0.69rem, 2.5vw, 0.75rem);
   font-weight: 500;
   white-space: nowrap;
   transition:
@@ -546,19 +522,19 @@ summary {
 }
 
 .market-mini-pill:hover {
-  border-color: rgba(56, 189, 248, 0.45);
-  color: var(--text-primary);
-  background: rgba(56, 189, 248, 0.06);
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #FFFFFF;
 }
 
 /* Calm Scroll Reveal */
 @media (prefers-reduced-motion: no-preference) {
   .js-reveal {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(10px);
     transition:
-      opacity 520ms var(--ease-out-expo),
-      transform 520ms var(--ease-out-expo);
+      opacity 480ms var(--ease-out-expo),
+      transform 480ms var(--ease-out-expo);
     transition-delay: var(--rd, 0ms);
   }
   .js-reveal.is-visible {
@@ -567,39 +543,40 @@ summary {
   }
 }
 
-/* Sections — Airy Rhythm */
+/* Sections — Open Editorial Rhythm with Delicate Hairline Separators */
 .section {
-  padding-block: clamp(4rem, 9vw, 6.75rem);
+  padding-block: clamp(3.75rem, 8vw, 6rem);
   border-top: 1px solid var(--border-subtle);
 }
 
 .section-header {
-  max-width: 62ch;
-  margin-bottom: clamp(2.25rem, 4.5vw, 3.5rem);
+  max-width: 58ch;
+  margin-bottom: clamp(2.25rem, 4.5vw, 3.25rem);
 }
 
 .section-kicker {
   display: inline-block;
-  font-size: 0.72rem;
+  font-size: 0.69rem;
   letter-spacing: 0.1em;
-  color: var(--accent-cyan);
-  margin-bottom: 0.85rem;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
 }
 
 .section-title {
-  margin: 0 0 1.1rem;
+  margin: 0 0 0.9rem;
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(1.85rem, 3.8vw, 2.75rem);
-  line-height: 1.12;
+  font-weight: 600;
+  font-size: clamp(1.55rem, 3vw, 2.15rem);
+  line-height: 1.18;
   letter-spacing: -0.03em;
+  color: var(--text-primary);
 }
 
 .section-lead {
   margin: 0;
-  font-size: 1.02rem;
+  font-size: 0.95rem;
   color: var(--text-secondary);
-  line-height: 1.72;
+  line-height: 1.75;
 }
 
 .section-lead strong {
@@ -607,53 +584,52 @@ summary {
   font-weight: 600;
 }
 
-/* .si Pillars Grid */
+/* .si Pillars — Open Hairline Columns (NO heavy cards!) */
 .si-pillars {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem;
-  align-items: stretch;
+  gap: 2.25rem;
+  align-items: start;
 }
 
 .evo-node {
-  padding: 1.85rem;
-  border-radius: 0.9rem;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  transition: border-color 160ms var(--ease-hover), transform 160ms var(--ease-hover);
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--border-strong);
+  background: transparent;
+  transition: border-color 180ms var(--ease-hover);
 }
 
 .evo-node:hover {
-  border-color: var(--border-strong);
-  transform: translateY(-2px);
+  border-top-color: var(--accent);
 }
 
 .evo-node-featured {
-  border-color: rgba(56, 189, 248, 0.32);
+  border-top: 2px solid var(--accent);
 }
 
 .evo-era {
   display: block;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   letter-spacing: 0.08em;
   color: var(--text-muted);
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.75rem;
 }
 
 .evo-ext {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 2.25rem;
-  line-height: 1;
-  margin-bottom: 1rem;
-  letter-spacing: -0.035em;
+  font-weight: 600;
+  font-size: 1.65rem;
+  line-height: 1.1;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
 }
 
 .evo-node p {
   margin: 0;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   color: var(--text-secondary);
-  line-height: 1.65;
+  line-height: 1.7;
 }
 
 .evo-node p strong {
@@ -661,38 +637,44 @@ summary {
   font-weight: 600;
 }
 
-/* Brand Identity Ecosystem Strip — Clean Monospace Row */
+/* Brand Identity Strip — Crisp Monospace Hairline Table */
 .brand-preview-strip {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.9rem;
-  margin-bottom: 1.5rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
+  background: var(--bg-subtle);
+  overflow: hidden;
+  margin-bottom: 2.75rem;
 }
 
 .preview-chip {
-  padding: 1.1rem 1.25rem;
-  border-radius: 0.75rem;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  transition: border-color 150ms var(--ease-hover);
+  padding: 1rem 1.2rem;
+  border-right: 1px solid var(--border-subtle);
+  background: transparent;
+  transition: background-color 150ms var(--ease-hover);
+}
+
+.preview-chip:last-child {
+  border-right: none;
 }
 
 .preview-chip:hover {
-  border-color: rgba(56, 189, 248, 0.35);
+  background: #FFFFFF;
 }
 
 .preview-label {
   display: block;
-  font-size: 0.66rem;
+  font-size: 0.64rem;
   letter-spacing: 0.09em;
   color: var(--text-muted);
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.35rem;
 }
 
 .preview-code {
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   font-weight: 500;
   color: var(--text-primary);
   white-space: nowrap;
@@ -700,81 +682,81 @@ summary {
   text-overflow: ellipsis;
 }
 
-/* Clean 2-Column Editorial Bento Grid */
+/* Brandability Grid — Open 2x2 Editorial Columns (NO heavy cards!) */
 .bento-grid {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem 3.5rem;
 }
 
-.bento-card {
-  grid-column: span 5;
-  padding: 2rem;
-  border-radius: 0.9rem;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  transition: border-color 160ms var(--ease-hover), transform 160ms var(--ease-hover);
+.bento-card,
+.bento-wide {
+  grid-column: span 1;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--border-subtle);
+  background: transparent;
+  transition: border-color 180ms var(--ease-hover);
 }
 
 .bento-card:hover {
-  border-color: var(--border-strong);
-  transform: translateY(-2px);
-}
-
-.bento-wide {
-  grid-column: span 7;
+  border-top-color: var(--accent);
 }
 
 .bento-metric {
   display: inline-block;
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   letter-spacing: 0.08em;
   color: var(--text-muted);
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.65rem;
 }
 
 .bento-card h3 {
-  margin: 0 0 0.7rem;
+  margin: 0 0 0.55rem;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 1.25rem;
+  font-size: 1.08rem;
   letter-spacing: -0.02em;
-  line-height: 1.3;
+  line-height: 1.35;
+  color: var(--text-primary);
 }
 
 .bento-card p {
   margin: 0;
-  font-size: 0.94rem;
+  font-size: 0.91rem;
   color: var(--text-secondary);
-  line-height: 1.68;
+  line-height: 1.72;
 }
 
 .bento-card code {
   font-family: var(--font-mono);
-  color: var(--accent-cyan);
+  color: var(--accent);
   font-size: 0.88em;
 }
 
-/* Marketplaces Grid */
+/* Marketplaces — Refined Light Hairline Columns */
 .markets-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 2rem;
 }
 
 .market-card {
   display: flex;
   flex-direction: column;
-  padding: 2rem;
-  border-radius: 0.9rem;
-  background: var(--bg-surface);
+  padding: 1.65rem;
+  border-radius: 0.75rem;
+  background: #FFFFFF;
   border: 1px solid var(--border-subtle);
-  transition: border-color 160ms var(--ease-hover), transform 160ms var(--ease-hover);
+  transition:
+    border-color 160ms var(--ease-hover),
+    box-shadow 180ms var(--ease-hover),
+    transform 160ms var(--ease-hover);
 }
 
 .market-card:hover {
-  border-color: rgba(56, 189, 248, 0.38);
+  border-color: rgba(79, 70, 229, 0.35);
+  box-shadow: 0 10px 28px -12px rgba(24, 24, 27, 0.08);
   transform: translateY(-2px);
 }
 
@@ -782,32 +764,33 @@ summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 1.1rem;
+  margin-bottom: 0.9rem;
 }
 
 .market-badge {
-  font-size: 0.7rem;
+  font-size: 0.66rem;
   letter-spacing: 0.08em;
   color: var(--text-muted);
 }
 
 .market-price {
-  font-size: 0.86rem;
-  font-weight: 600;
-  color: var(--accent-cyan);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--accent);
 }
 
 .market-name {
-  margin: 0 0 0.65rem;
+  margin: 0 0 0.5rem;
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.42rem;
+  font-weight: 600;
+  font-size: 1.2rem;
   letter-spacing: -0.025em;
+  color: var(--text-primary);
 }
 
 .market-desc {
-  margin: 0 0 1.65rem;
-  font-size: 0.92rem;
+  margin: 0 0 1.4rem;
+  font-size: 0.88rem;
   color: var(--text-secondary);
   line-height: 1.65;
   flex-grow: 1;
@@ -815,44 +798,45 @@ summary {
 
 .btn-market {
   width: 100%;
-  background: transparent;
+  background: var(--bg-subtle);
   color: var(--text-primary);
-  border-color: var(--border-strong);
+  border-color: var(--border-subtle);
 }
 
 .btn-market:hover {
   background: var(--text-primary);
   border-color: var(--text-primary);
-  color: #090B10;
+  color: #FFFFFF;
 }
 
 .btn-market:active {
   transform: scale(0.98);
 }
 
-/* Direct Contact Banner */
+/* Direct Contact Row — Subtle Off-White Bar */
 .direct-contact-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  padding: 1.85rem 2rem;
-  border-radius: 0.9rem;
-  background: var(--bg-surface);
+  padding: 1.5rem 1.75rem;
+  border-radius: 0.75rem;
+  background: var(--bg-subtle);
   border: 1px solid var(--border-subtle);
 }
 
 .direct-contact-copy h3 {
-  margin: 0 0 0.35rem;
+  margin: 0 0 0.25rem;
   font-family: var(--font-display);
-  font-size: 1.2rem;
+  font-size: 1.05rem;
   font-weight: 600;
   letter-spacing: -0.02em;
+  color: var(--text-primary);
 }
 
 .direct-contact-copy p {
   margin: 0;
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   color: var(--text-secondary);
 }
 
@@ -860,9 +844,9 @@ summary {
   flex-shrink: 0;
 }
 
-/* FAQ — Clean Minimalist Accordion */
+/* FAQ — Clean Minimalist Hairline Accordion */
 .faq-wrap {
-  max-width: 780px;
+  max-width: 740px;
 }
 
 .faq-list {
@@ -873,13 +857,13 @@ summary {
 
 .faq-item {
   border-bottom: 1px solid var(--border-subtle);
-  padding: 1.35rem 0;
+  padding: 1.2rem 0;
   background: transparent;
 }
 
 .faq-item summary {
-  font-weight: 600;
-  font-size: 1rem;
+  font-weight: 500;
+  font-size: 0.96rem;
   color: var(--text-primary);
   list-style: none;
   display: flex;
@@ -890,7 +874,7 @@ summary {
 }
 
 .faq-item summary:hover {
-  color: var(--accent-cyan);
+  color: var(--accent);
 }
 
 .faq-item summary::-webkit-details-marker {
@@ -900,28 +884,29 @@ summary {
 .faq-item summary::after {
   content: '+';
   font-family: var(--font-mono);
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   color: var(--text-muted);
   transition: transform 180ms var(--ease-out-expo), color 150ms var(--ease-hover);
 }
 
 .faq-item[open] summary::after {
   transform: rotate(45deg);
-  color: var(--accent-cyan);
+  color: var(--accent);
 }
 
 .faq-item p {
-  margin: 0.9rem 0 0;
-  font-size: 0.94rem;
+  margin: 0.8rem 0 0;
+  font-size: 0.9rem;
   color: var(--text-secondary);
-  line-height: 1.7;
-  max-width: 66ch;
+  line-height: 1.72;
+  max-width: 64ch;
 }
 
 /* Footer */
 .site-footer {
   border-top: 1px solid var(--border-subtle);
-  padding-block: 2.25rem;
+  padding-block: 2rem;
+  background: var(--bg-subtle);
 }
 
 .footer-inner {
@@ -940,7 +925,7 @@ summary {
 }
 
 .footer-note {
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   color: var(--text-muted);
 }
 
@@ -954,7 +939,7 @@ summary {
 .footer-links a {
   color: var(--text-secondary);
   text-decoration: none;
-  font-size: 0.85rem;
+  font-size: 0.83rem;
   transition: color 150ms var(--ease-hover);
 }
 
@@ -969,13 +954,17 @@ summary {
   }
   .si-pillars {
     grid-template-columns: 1fr;
+    gap: 1.75rem;
   }
   .brand-preview-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .bento-card,
-  .bento-wide {
-    grid-column: span 12;
+  .preview-chip {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .bento-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
   }
   .markets-grid {
     grid-template-columns: 1fr;
@@ -995,6 +984,12 @@ summary {
   }
   .brand-preview-strip {
     grid-template-columns: 1fr;
+  }
+  .preview-chip {
+    border-right: none;
+  }
+  .preview-chip:last-child {
+    border-bottom: none;
   }
   .hero-cta-row > * {
     width: 100%;

@@ -80,8 +80,8 @@ if (canvas && canvas.getContext) {
         const dy = n.y - m.y;
         const distSq = dx * dx + dy * dy;
         if (distSq < maxDist * maxDist) {
-          const alpha = (1 - Math.sqrt(distSq) / maxDist) * 0.14;
-          ctx.strokeStyle = `rgba(56, 189, 248, ${alpha.toFixed(3)})`;
+          const alpha = (1 - Math.sqrt(distSq) / maxDist) * 0.16;
+          ctx.strokeStyle = `rgba(79, 70, 229, ${alpha.toFixed(3)})`;
           ctx.lineWidth = 0.85;
           ctx.beginPath();
           ctx.moveTo(n.x, n.y);
@@ -90,7 +90,7 @@ if (canvas && canvas.getContext) {
         }
       }
 
-      ctx.fillStyle = 'rgba(56, 189, 248, 0.42)';
+      ctx.fillStyle = 'rgba(79, 70, 229, 0.34)';
       ctx.beginPath();
       ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
       ctx.fill();
